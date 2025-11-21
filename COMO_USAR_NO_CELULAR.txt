@@ -1,0 +1,169 @@
+═══════════════════════════════════════════════════════════════
+  📱 COMO RODAR O APLICATIVO NO CELULAR
+═══════════════════════════════════════════════════════════════
+
+✅ MÉTODO 1: MESMA REDE WIFI (RECOMENDADO)
+───────────────────────────────────────────────────────────────
+
+PASSO 1: Descobrir o IP do seu computador
+─────────────────────────────────────────
+
+Windows:
+1. Pressione Win + R
+2. Digite: cmd
+3. Digite: ipconfig
+4. Procure por "IPv4" ou "Endereço IPv4"
+5. Anote o número (exemplo: 192.168.1.100)
+
+OU
+
+1. Clique com botão direito no ícone WiFi (canto inferior direito)
+2. Abra "Configurações de Rede e Internet"
+3. Clique em "Propriedades" da sua conexão WiFi
+4. Veja o "Endereço IPv4"
+
+───────────────────────────────────────────────────────────────
+
+PASSO 2: Verificar se o XAMPP está acessível na rede
+───────────────────────────────────────────────────────
+
+1. No XAMPP Control Panel, clique em "Config" do Apache
+2. Selecione "httpd.conf"
+3. Procure por: "Listen 80"
+4. Certifique-se que está: Listen 80
+   (Se estiver "Listen 127.0.0.1:80", mude para "Listen 80")
+5. Salve e reinicie o Apache
+
+OU mais fácil:
+
+1. Abra o arquivo: C:\xampp\apache\conf\httpd.conf
+2. Procure: #Listen 12.34.56.78:80
+3. Certifique-se que há uma linha: Listen 80
+4. Salve e reinicie o Apache no XAMPP
+
+───────────────────────────────────────────────────────────────
+
+PASSO 3: Conectar o celular na mesma rede WiFi
+───────────────────────────────────────────────
+
+1. No celular, vá em Configurações > WiFi
+2. Conecte na MESMA rede WiFi do computador
+3. Anote o IP do celular (opcional, mas útil)
+
+───────────────────────────────────────────────────────────────
+
+PASSO 4: Acessar o app no celular
+──────────────────────────────────
+
+No navegador do celular (Chrome, Safari, etc.), digite:
+
+http://[IP_DO_COMPUTADOR]/controle_gastos_project/app.html
+
+Exemplo:
+http://192.168.1.100/controle_gastos_project/app.html
+
+───────────────────────────────────────────────────────────────
+
+PASSO 5: Instalar como App (PWA)
+─────────────────────────────────
+
+ANDROID (Chrome):
+1. Abra o app no Chrome
+2. Toque no menu (3 pontos no canto superior direito)
+3. Selecione "Adicionar à tela inicial" ou "Instalar app"
+4. Confirme a instalação
+5. O app aparecerá na tela inicial como um aplicativo!
+
+iPhone (Safari):
+1. Abra o app no Safari (NÃO use Chrome no iPhone)
+2. Toque no botão de compartilhar (quadrado com seta)
+3. Role para baixo e toque em "Adicionar à Tela de Início"
+4. Personalize o nome (opcional)
+5. Toque em "Adicionar"
+6. O app aparecerá na tela inicial!
+
+───────────────────────────────────────────────────────────────
+
+✅ MÉTODO 2: USAR ngrok (ACESSO EXTERNO)
+───────────────────────────────────────────────────────────────
+
+Se quiser acessar de qualquer lugar (não só na mesma rede):
+
+1. Baixe ngrok: https://ngrok.com/download
+2. Extraia o arquivo
+3. No terminal, execute:
+   ngrok http 80
+4. Copie a URL fornecida (exemplo: https://abc123.ngrok.io)
+5. No celular, acesse:
+   https://abc123.ngrok.io/controle_gastos_project/app.html
+
+───────────────────────────────────────────────────────────────
+
+✅ MÉTODO 3: USAR USB (Android)
+───────────────────────────────────────────────────────────────
+
+1. Conecte o celular ao computador via USB
+2. No celular, ative "Depuração USB"
+3. No Chrome do computador, acesse: chrome://inspect
+4. Use o "Port forwarding" para redirecionar a porta
+
+───────────────────────────────────────────────────────────────
+
+🐛 SOLUÇÃO DE PROBLEMAS
+───────────────────────────────────────────────────────────────
+
+PROBLEMA: "Não consigo acessar"
+────────────────────────────────
+✓ Verifique se o celular está na mesma rede WiFi
+✓ Verifique se o XAMPP está rodando
+✓ Verifique se o firewall do Windows não está bloqueando
+  → Desative temporariamente o firewall para testar
+  → Ou adicione exceção para Apache na porta 80
+
+PROBLEMA: "Firewall bloqueando"
+────────────────────────────────
+1. Abra "Firewall do Windows Defender"
+2. Clique em "Permitir um aplicativo pelo firewall"
+3. Procure por "Apache" e marque as caixas
+4. OU desative temporariamente para testar
+
+PROBLEMA: "Não instala como app"
+─────────────────────────────────
+✓ Use HTTPS ou localhost (não IP externo)
+✓ No Android, use Chrome (não outros navegadores)
+✓ No iPhone, use Safari (não Chrome)
+✓ Verifique se o manifest.json está acessível
+
+PROBLEMA: "Erro de conexão na API"
+───────────────────────────────────
+✓ Verifique se o caminho da API está correto no app.js
+✓ Se usar IP, ajuste a constante API_BASE no app.js
+✓ Verifique se o banco de dados está criado
+
+───────────────────────────────────────────────────────────────
+
+📝 AJUSTAR CAMINHOS NO CÓDIGO (SE NECESSÁRIO)
+───────────────────────────────────────────────────────────────
+
+Se você usar um IP diferente, pode precisar ajustar:
+
+Arquivo: app.js
+Linha 1: const API_BASE = '/controle_gastos_project/api';
+
+Se o caminho for diferente, ajuste conforme necessário.
+
+───────────────────────────────────────────────────────────────
+
+💡 DICAS IMPORTANTES
+───────────────────────────────────────────────────────────────
+
+1. Para desenvolvimento, use a mesma rede WiFi
+2. Para produção, use um servidor com domínio e HTTPS
+3. PWA requer HTTPS em produção (exceto localhost)
+4. Teste primeiro no navegador do computador
+5. Use o modo desenvolvedor do navegador para debug
+
+───────────────────────────────────────────────────────────────
+
+
+

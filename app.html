@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#d4af37">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Controle de Gastos</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23000' width='100' height='100'/><circle fill='%23d4af37' cx='50' cy='50' r='35'/><text x='50' y='60' font-size='40' text-anchor='middle' fill='%23000'>$</text></svg>">
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="screen active">
+        <div class="container-app">
+            <h1 class="app-title">💰 Controle de Gastos</h1>
+            <form id="loginForm" class="form-app">
+                <input type="email" id="loginEmail" placeholder="E-mail" required>
+                <input type="password" id="loginSenha" placeholder="Senha" required>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+            <p class="link-text" onclick="showRegister()">Não tem conta? Cadastre-se</p>
+            <div id="loginError" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- Tela de Registro -->
+    <div id="registerScreen" class="screen">
+        <div class="container-app">
+            <h1 class="app-title">Criar Conta</h1>
+            <form id="registerForm" class="form-app">
+                <input type="text" id="registerNome" placeholder="Nome" required>
+                <input type="email" id="registerEmail" placeholder="E-mail" required>
+                <input type="password" id="registerSenha" placeholder="Senha" required>
+                <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+            <p class="link-text" onclick="showLogin()">Já tem conta? Entrar</p>
+            <div id="registerError" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- Tela Principal (Dashboard) -->
+    <div id="mainScreen" class="screen">
+        <div class="app-header">
+            <h2 id="userName">Olá!</h2>
+            <button class="btn-icon" onclick="logout()">Sair</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('dashboard', event)">Dashboard</button>
+            <button class="tab" onclick="showTab('gastos', event)">Gastos</button>
+            <button class="tab" onclick="showTab('parcelas', event)">Parcelas</button>
+        </div>
+
+        <!-- Aba Dashboard -->
+        <div id="tabDashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Este Mês</div>
+                    <div class="stat-value" id="totalMes">R$ 0,00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Geral</div>
+                    <div class="stat-value" id="totalGeral">R$ 0,00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Parcelas Ativas</div>
+                    <div class="stat-value" id="parcelasAtivas">0</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="chartCanvas"></canvas>
+            </div>
+        </div>
+
+        <!-- Aba Gastos -->
+        <div id="tabGastos" class="tab-content">
+            <button class="btn-primary btn-full" onclick="showAddGasto()">+ Novo Gasto</button>
+            <div id="gastosList" class="list-container"></div>
+        </div>
+
+        <!-- Aba Parcelas -->
+        <div id="tabParcelas" class="tab-content">
+            <div class="month-selector">
+                <button class="btn-icon" onclick="changeMonth(-1)">←</button>
+                <span id="currentMonth"></span>
+                <button class="btn-icon" onclick="changeMonth(1)">→</button>
+            </div>
+            <div id="parcelasList" class="list-container"></div>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Gasto -->
+    <div id="addGastoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Novo Gasto</h3>
+                <button class="btn-icon" onclick="closeModal()">✕</button>
+            </div>
+            <form id="addGastoForm" class="form-app">
+                <input type="text" id="gastoDescricao" placeholder="Descrição" required>
+                <input type="number" step="0.01" id="gastoValor" placeholder="Valor (R$)" required>
+                <select id="gastoCategoria" required>
+                    <option value="">Selecione a categoria</option>
+                </select>
+                <input type="date" id="gastoData" required>
+                <input type="number" id="gastoParcelas" min="1" max="120" value="1" placeholder="Parcelas" required>
+                <button type="submit" class="btn-primary">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

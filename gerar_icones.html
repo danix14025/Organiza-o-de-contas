@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Ícones PWA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: #111;
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            color: #999;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #d4af37;
+            color: #000;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #b8941f;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .preview {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .preview-item {
+            text-align: center;
+            background: #000;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        .preview-item h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+        .preview-item img {
+            border: 3px solid #d4af37;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+            display: block;
+            margin: 0 auto;
+        }
+        .download-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: none;
+        }
+        .status.success {
+            background: #0a0;
+            color: #fff;
+            display: block;
+        }
+        .status.error {
+            background: #a00;
+            color: #fff;
+            display: block;
+        }
+        canvas {
+            display: none;
+        }
+        .info {
+            color: #999;
+            margin-top: 30px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Gerador de Ícones PWA</h1>
+        <p class="subtitle">Gere os ícones necessários para o aplicativo</p>
+        
+        <button class="btn" onclick="gerarIcones()">🎨 Gerar Ícones</button>
+        
+        <div id="status" class="status"></div>
+        
+        <div id="preview" class="preview" style="display: none;">
+            <div class="preview-item">
+                <h3>192x192</h3>
+                <img id="preview192" alt="Ícone 192x192" width="192" height="192">
+                <a id="download192" class="btn download-btn" download="icon-192.png">⬇ Download 192x192</a>
+            </div>
+            <div class="preview-item">
+                <h3>512x512</h3>
+                <img id="preview512" alt="Ícone 512x512" width="256" height="256" style="max-width:256px;">
+                <a id="download512" class="btn download-btn" download="icon-512.png">⬇ Download 512x512</a>
+            </div>
+        </div>
+        
+        <div class="info">
+            <p><strong>Instruções:</strong></p>
+            <p>1. Clique em "Gerar Ícones"</p>
+            <p>2. Baixe os dois ícones (192x192 e 512x512)</p>
+            <p>3. Coloque os arquivos na raiz do projeto (mesmo local deste arquivo)</p>
+            <p>4. Os ícones estarão prontos para uso no aplicativo PWA!</p>
+        </div>
+    </div>
+
+    <canvas id="canvas192" width="192" height="192"></canvas>
+    <canvas id="canvas512" width="512" height="512"></canvas>
+
+    <script>
+        function desenharIcone(canvas, tamanho) {
+            const ctx = canvas.getContext('2d');
+            
+            // Fundo preto
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, tamanho, tamanho);
+            
+            // Círculo dourado externo
+            const centro = tamanho / 2;
+            const raio = tamanho * 0.35;
+            
+            // Gradiente dourado
+            const gradient = ctx.createRadialGradient(centro, centro, 0, centro, centro, raio);
+            gradient.addColorStop(0, '#ffd700');
+            gradient.addColorStop(0.5, '#d4af37');
+            gradient.addColorStop(1, '#b8941f');
+            
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(centro, centro, raio, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Círculo interno preto
+            const raioInterno = raio * 0.7;
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(centro, centro, raioInterno, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Desenhar símbolo de cifrão ($)
+            ctx.fillStyle = '#ffd700';
+            ctx.font = `bold ${tamanho * 0.25}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('$', centro, centro);
+            
+            // Borda dourada
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = tamanho * 0.02;
+            ctx.strokeRect(2, 2, tamanho - 4, tamanho - 4);
+            
+            // Borda interna
+            ctx.strokeStyle = '#ffd700';
+            ctx.lineWidth = tamanho * 0.01;
+            ctx.strokeRect(4, 4, tamanho - 8, tamanho - 8);
+        }
+
+        function gerarIcones() {
+            const canvas192 = document.getElementById('canvas192');
+            const canvas512 = document.getElementById('canvas512');
+            const status = document.getElementById('status');
+            const preview = document.getElementById('preview');
+            
+            try {
+                // Desenhar ícones
+                desenharIcone(canvas192, 192);
+                desenharIcone(canvas512, 512);
+                
+                // Converter para imagens
+                const img192 = canvas192.toDataURL('image/png');
+                const img512 = canvas512.toDataURL('image/png');
+                
+                // Mostrar preview
+                document.getElementById('preview192').src = img192;
+                document.getElementById('preview512').src = img512;
+                
+                // Configurar downloads
+                document.getElementById('download192').href = img192;
+                document.getElementById('download512').href = img512;
+                
+                // Mostrar preview
+                preview.style.display = 'flex';
+                
+                // Status de sucesso
+                status.className = 'status success';
+                status.textContent = '✅ Ícones gerados com sucesso! Baixe os arquivos abaixo.';
+                
+                // Scroll para preview
+                preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = '❌ Erro ao gerar ícones: ' + error.message;
+                console.error(error);
+            }
+        }
+
+        // Função para salvar arquivo automaticamente (opcional)
+        function salvarArquivo(dataUrl, nomeArquivo) {
+            const link = document.createElement('a');
+            link.download = nomeArquivo;
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Gerar automaticamente ao carregar
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                gerarIcones();
+                // Opcional: baixar automaticamente (descomente se quiser)
+                // setTimeout(() => {
+                //     salvarArquivo(document.getElementById('download192').href, 'icon-192.png');
+                //     setTimeout(() => {
+                //         salvarArquivo(document.getElementById('download512').href, 'icon-512.png');
+                //     }, 500);
+                // }, 1000);
+            }, 500);
+        });
+    </script>
+</body>
+</html>
+

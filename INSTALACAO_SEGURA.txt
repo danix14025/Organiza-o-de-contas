@@ -1,0 +1,60 @@
+═══════════════════════════════════════════════════════════════
+  🔒 INSTALAÇÃO SEGURA - PASSO A PASSO
+═══════════════════════════════════════════════════════════════
+
+✅ CONFIGURAÇÃO RÁPIDA (3 PASSOS)
+───────────────────────────────────────────────────────────────
+
+PASSO 1: Adicionar nome ao hosts
+─────────────────────────────────
+
+Execute como ADMINISTRADOR:
+→ adicionar_hosts.bat
+
+(Clique com botão direito > Executar como administrador)
+
+───────────────────────────────────────────────────────────────
+
+PASSO 2: Configurar Apache
+───────────────────────────
+
+Execute:
+→ configurar_vhost.bat
+
+Depois, no XAMPP, reinicie o Apache
+
+───────────────────────────────────────────────────────────────
+
+PASSO 3: Acessar no celular
+────────────────────────────
+
+No celular, acesse:
+http://controle-gastos.local/controle_gastos_project/app-mobile.html
+
+OU se preferir HTTPS (mais seguro):
+https://controle-gastos.local/controle_gastos_project/app-mobile.html
+
+(Primeiro crie o certificado com: criar_certificado.bat)
+
+═══════════════════════════════════════════════════════════════
+
+✅ VANTAGENS DESTA CONFIGURAÇÃO
+───────────────────────────────────────────────────────────────
+
+✓ Não precisa usar IP do computador
+✓ Nome fácil de lembrar (controle-gastos.local)
+✓ Funciona em qualquer dispositivo na mesma rede
+✓ Mais profissional e seguro
+✓ Pode adicionar HTTPS facilmente
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANTE
+───────────────────────────────────────────────────────────────
+
+- Celular e computador devem estar na mesma rede WiFi
+- XAMPP deve estar rodando (Apache e MySQL)
+- Se não funcionar, verifique o firewall
+
+═══════════════════════════════════════════════════════════════
+

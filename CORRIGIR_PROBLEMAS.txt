@@ -1,0 +1,96 @@
+═══════════════════════════════════════════════════════════════
+  🔧 CORRIGIR PROBLEMAS - PASSO A PASSO
+═══════════════════════════════════════════════════════════════
+
+❌ PROBLEMA: "Não abre no celular"
+───────────────────────────────────────────────────────────────
+
+SOLUÇÃO 1: Verificar XAMPP
+───────────────────────────
+1. Abra o XAMPP Control Panel
+2. Verifique se Apache está "Running" (verde)
+3. Se não estiver, clique em "Start"
+4. Se der erro, veja qual é o erro
+
+SOLUÇÃO 2: Verificar Firewall
+───────────────────────────────
+1. Abra "Firewall do Windows Defender"
+2. Clique em "Permitir um aplicativo"
+3. Procure "Apache HTTP Server"
+4. Marque as caixas (Privado e Público)
+5. OU desative temporariamente para testar
+
+SOLUÇÃO 3: Verificar Apache
+────────────────────────────
+1. Execute: verificar_apache.bat
+2. Veja se há problemas
+3. Se necessário, edite: C:\xampp\apache\conf\httpd.conf
+4. Procure: Listen 80
+5. Deve estar assim (sem 127.0.0.1)
+
+SOLUÇÃO 4: Testar no Computador Primeiro
+─────────────────────────────────────────
+1. No navegador do PC, acesse:
+   http://localhost/controle_gastos_project/app-mobile.html
+2. Se NÃO abrir no PC, o problema é no XAMPP
+3. Se abrir no PC, o problema é na rede/firewall
+
+═══════════════════════════════════════════════════════════════
+
+❌ PROBLEMA: "Erro 404 - Página não encontrada"
+───────────────────────────────────────────────────────────────
+
+SOLUÇÃO:
+1. Verifique se o caminho está correto
+2. Deve ser: /controle_gastos_project/app-mobile.html
+3. Teste: http://localhost/controle_gastos_project/app-mobile.html
+4. Se funcionar, use o mesmo caminho com o IP
+
+═══════════════════════════════════════════════════════════════
+
+❌ PROBLEMA: "Erro de conexão na API"
+───────────────────────────────────────────────────────────────
+
+SOLUÇÃO:
+1. Abra o console do navegador (F12)
+2. Veja qual erro aparece
+3. Verifique se o banco de dados está criado
+4. Execute: database.sql no phpMyAdmin
+5. Verifique se MySQL está rodando no XAMPP
+
+═══════════════════════════════════════════════════════════════
+
+❌ PROBLEMA: "Não consigo descobrir o IP"
+───────────────────────────────────────────────────────────────
+
+SOLUÇÃO:
+1. Execute: verificar_ip.bat
+2. OU: Win+R → cmd → ipconfig
+3. Procure por "IPv4" ou "Endereço IPv4"
+4. Use esse número no celular
+
+═══════════════════════════════════════════════════════════════
+
+✅ TESTE RÁPIDO COMPLETO:
+───────────────────────────────────────────────────────────────
+
+1. Execute: testar_conexao.bat
+2. Veja se há erros
+3. Teste no PC: http://localhost/controle_gastos_project/app-mobile.html
+4. Se funcionar, anote o IP mostrado
+5. No celular: http://[IP]/controle_gastos_project/app-mobile.html
+
+═══════════════════════════════════════════════════════════════
+
+💡 DICA: Use o método mais simples
+───────────────────────────────────────────────────────────────
+
+Não precisa configurar domínio local se não quiser.
+Basta usar o IP diretamente:
+
+http://[IP_DO_COMPUTADOR]/controle_gastos_project/app-mobile.html
+
+Funciona perfeitamente assim!
+
+═══════════════════════════════════════════════════════════════
+

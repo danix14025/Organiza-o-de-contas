@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Acesso - Controle de Gastos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #111;
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        h1 {
+            color: #d4af37;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .info-box {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .info-box h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+        .ip-display {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0f0;
+            text-align: center;
+            padding: 15px;
+            background: #000;
+            border-radius: 5px;
+            margin: 10px 0;
+            word-break: break-all;
+        }
+        .link {
+            display: block;
+            padding: 15px;
+            background: #d4af37;
+            color: #000;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            margin: 10px 0;
+            word-break: break-all;
+        }
+        .link:hover {
+            background: #b8941f;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .status.ok {
+            background: #0a0;
+            color: #fff;
+        }
+        .status.error {
+            background: #a00;
+            color: #fff;
+        }
+        .steps {
+            list-style: none;
+            padding-left: 0;
+        }
+        .steps li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #000;
+            border-left: 3px solid #d4af37;
+            padding-left: 15px;
+        }
+        .steps li::before {
+            content: "✓ ";
+            color: #d4af37;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Teste de Acesso Mobile</h1>
+        
+        <div class="info-box">
+            <h3>Seu IP Local:</h3>
+            <div class="ip-display" id="ipDisplay">Carregando...</div>
+            <p style="text-align: center; color: #999; font-size: 12px; margin-top: 10px;">
+                Use este IP para acessar no celular
+            </p>
+        </div>
+
+        <div class="info-box">
+            <h3>URLs para Acessar:</h3>
+            <a href="#" class="link" id="linkApp" target="_blank">Abrir App</a>
+            <a href="#" class="link" id="linkIndex" target="_blank">Abrir Site Principal</a>
+        </div>
+
+        <div class="info-box">
+            <h3>Status do Servidor:</h3>
+            <div id="serverStatus" class="status">Verificando...</div>
+        </div>
+
+        <div class="info-box">
+            <h3>Instruções Rápidas:</h3>
+            <ol class="steps">
+                <li>Anote o IP acima</li>
+                <li>Conecte o celular na mesma rede WiFi</li>
+                <li>No celular, abra o navegador e digite o IP + /controle_gastos_project/app.html</li>
+                <li>Ou use o link "Abrir App" acima (copie e cole no celular)</li>
+                <li>Instale como app usando o menu do navegador</li>
+            </ol>
+        </div>
+
+        <div class="info-box">
+            <h3>⚠️ Importante:</h3>
+            <ul style="padding-left: 20px; line-height: 1.8;">
+                <li>XAMPP deve estar rodando (Apache e MySQL)</li>
+                <li>Celular e computador na mesma rede WiFi</li>
+                <li>Firewall pode bloquear - adicione exceção se necessário</li>
+                <li>No iPhone, use Safari (não Chrome) para instalar</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Detectar IP local
+        async function detectarIP() {
+            try {
+                // Tentar várias formas de detectar o IP
+                const response = await fetch('https://api.ipify.org?format=json');
+                const data = await response.json();
+                
+                // Isso retorna o IP público, não o local
+                // Para IP local, vamos usar uma abordagem diferente
+                mostrarIPLocal();
+            } catch (error) {
+                mostrarIPLocal();
+            }
+        }
+
+        function mostrarIPLocal() {
+            // Tentar detectar via WebRTC (funciona em alguns navegadores)
+            const RTCPeerConnection = window.RTCPeerConnection || 
+                                     window.mozRTCPeerConnection || 
+                                     window.webkitRTCPeerConnection;
+            
+            if (RTCPeerConnection) {
+                const pc = new RTCPeerConnection({iceServers: []});
+                pc.createDataChannel("");
+                pc.onicecandidate = (event) => {
+                    if (event.candidate) {
+                        const candidate = event.candidate.candidate;
+                        const match = candidate.match(/([0-9]{1,3}\.){3}[0-9]{1,3}/);
+                        if (match) {
+                            const ip = match[0];
+                            if (ip.startsWith('192.168.') || 
+                                ip.startsWith('10.') || 
+                                ip.startsWith('172.')) {
+                                atualizarIP(ip);
+                                pc.close();
+                                return;
+                            }
+                        }
+                    }
+                };
+                pc.createOffer().then(offer => pc.setLocalDescription(offer));
+            } else {
+                document.getElementById('ipDisplay').textContent = 
+                    'Abra o CMD e digite: ipconfig\nProcure por "IPv4"';
+            }
+        }
+
+        function atualizarIP(ip) {
+            document.getElementById('ipDisplay').textContent = ip;
+            const baseUrl = `http://${ip}/controle_gastos_project`;
+            document.getElementById('linkApp').href = `${baseUrl}/app.html`;
+            document.getElementById('linkApp').textContent = `${baseUrl}/app.html`;
+            document.getElementById('linkIndex').href = `${baseUrl}/index.php`;
+            document.getElementById('linkIndex').textContent = `${baseUrl}/index.php`;
+        }
+
+        // Verificar se o servidor está acessível
+        async function verificarServidor() {
+            try {
+                const response = await fetch('api/categorias.php');
+                if (response.ok) {
+                    document.getElementById('serverStatus').className = 'status ok';
+                    document.getElementById('serverStatus').textContent = 
+                        '✅ Servidor funcionando corretamente!';
+                } else {
+                    throw new Error('Servidor retornou erro');
+                }
+            } catch (error) {
+                document.getElementById('serverStatus').className = 'status error';
+                document.getElementById('serverStatus').textContent = 
+                    '❌ Erro ao conectar. Verifique se o XAMPP está rodando.';
+            }
+        }
+
+        // Inicializar
+        window.addEventListener('load', () => {
+            mostrarIPLocal();
+            verificarServidor();
+            
+            // Mostrar instrução manual
+            setTimeout(() => {
+                if (document.getElementById('ipDisplay').textContent.includes('Carregando')) {
+                    document.getElementById('ipDisplay').innerHTML = 
+                        'Para descobrir seu IP:<br>' +
+                        '1. Pressione Win+R<br>' +
+                        '2. Digite: cmd<br>' +
+                        '3. Digite: ipconfig<br>' +
+                        '4. Procure por "IPv4"';
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
+

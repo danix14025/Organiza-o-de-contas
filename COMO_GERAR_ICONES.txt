@@ -1,0 +1,49 @@
+═══════════════════════════════════════════════════════════════
+  📱 COMO GERAR OS ÍCONES DO APLICATIVO
+═══════════════════════════════════════════════════════════════
+
+✅ MÉTODO SIMPLES (SEM PHP GD):
+───────────────────────────────────────────────────────────────
+
+1. Abra no navegador:
+   http://localhost/controle_gastos_project/gerar_icones.html
+
+2. Os ícones serão gerados automaticamente!
+
+3. Clique nos botões de download:
+   - ⬇ Download 192x192
+   - ⬇ Download 512x512
+
+4. Salve os arquivos na raiz do projeto:
+   - icon-192.png
+   - icon-512.png
+
+5. Pronto! Os ícones estão configurados.
+
+═══════════════════════════════════════════════════════════════
+
+📋 O QUE SÃO OS ÍCONES?
+───────────────────────────────────────────────────────────────
+
+Os ícones são as imagens que aparecem quando você instala
+o aplicativo no celular. Eles aparecem na tela inicial do
+dispositivo.
+
+Tamanhos necessários:
+- icon-192.png (192x192 pixels)
+- icon-512.png (512x512 pixels)
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANTE:
+───────────────────────────────────────────────────────────────
+
+- Os ícones são OPCIONAIS - o app funciona sem eles
+- Mas é RECOMENDADO ter os ícones para melhor experiência
+- Sem ícones, o app ainda pode ser instalado, mas sem ícone
+  personalizado na tela inicial
+
+═══════════════════════════════════════════════════════════════
+
+
+
